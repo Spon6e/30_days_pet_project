@@ -1,0 +1,4 @@
+﻿  FunkСalculation.cpp
+C:\Users\Данил\Desktop\petProjects\traning\first_day\FunkСalculation\FunkСalculation\FunkСalculation.cpp(78,29): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\Данил\Desktop\petProjects\traning\first_day\FunkСalculation\FunkСalculation\FunkСalculation.cpp(88,20): warning C4244: =: преобразование "double" в "float", возможна потеря данных
+  FunkСalculation.vcxproj -> C:\Users\Данил\Desktop\petProjects\traning\first_day\FunkСalculation\x64\Debug\FunkСalculation.exe
