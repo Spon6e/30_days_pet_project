@@ -54,9 +54,9 @@ void parsing(int& kolParts, Money& sum) {
             if (!currentString.empty()) {
                 inputEl.push_back(currentString);
                 currentString = "";
-                kolDot = 0;
-                i++; 
+                kolDot = 0; 
             }
+            i++;
             continue;
         }
         if (*i == '.') {
@@ -82,7 +82,7 @@ void parsing(int& kolParts, Money& sum) {
     if (inputEl.size() != 2) {
         throw std::exception("Неправильный ввод, слишком большое количество аргументов");
     }
-    if (inputEl[1].find('.')) {
+    if (inputEl[1].find('.') != std::string::npos) {
         throw std::exception("Вещественное число в количестве частей");
     }
     kolParts = std::stoi(inputEl[1]);
