@@ -55,9 +55,9 @@ void parsing(int& kolParts, Money& sum) {
                 inputEl.push_back(currentString);
                 currentString = "";
                 kolDot = 0;
-                i++;
-                continue;
+                i++; 
             }
+            continue;
         }
         if (*i == '.') {
             if (!currentString.empty() && kolDot == 0) {
@@ -82,20 +82,27 @@ void parsing(int& kolParts, Money& sum) {
     if (inputEl.size() != 2) {
         throw std::exception("Неправильный ввод, слишком большое количество аргументов");
     }
+    if (inputEl[1].find('.')) {
+        throw std::exception("Вещественное число в количестве частей");
+    }
     kolParts = std::stoi(inputEl[1]);
-    Money currSum(std::stod(inputEl[0]));
-    sum = currSum;
+    double check = std::stod(inputEl[0]);
+    if (kolParts > maxKolPeople || kolParts < 1) {
+        throw std::exception("Неверное количество долей для распределения");
+    }
+    if (check < 0 || check > maxSum) {
+        throw std::exception("Сумма выходит за допустимые пределы");
+    }
+    else {
+        Money currSum(check);
+        sum = currSum;
+    }
 }
 
 std::vector<double> calculationPart(const int& kol, Money& sum) {
     int64_t currentMoney = sum.getMoney();
-    if (currentMoney / 100.0 > maxSum || currentMoney < 0) {
-        throw std::exception("Сумма выходит за допустимые пределы");
-    }
     int kolRest = kol;
-    if (kolRest > maxKolPeople || kolRest < 1) {
-        throw std::exception("Неверное количество долей для распределения");
-    }
+    
     int64_t paymentOnePeople = std::floor(currentMoney / kolRest);
     std::vector<double> parts(kolRest, (paymentOnePeople / 100.0));
     for (int i = 0; i < currentMoney - kolRest * paymentOnePeople; ++i) {
