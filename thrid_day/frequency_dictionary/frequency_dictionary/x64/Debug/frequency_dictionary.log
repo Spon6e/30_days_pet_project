@@ -1,0 +1,3 @@
+﻿  frequency_dictionary.cpp
+C:\Users\Данил\Desktop\petProjects\traning\thrid_day\frequency_dictionary\frequency_dictionary\frequency_dictionary.cpp(43,16): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  frequency_dictionary.vcxproj -> C:\Users\Данил\Desktop\petProjects\traning\thrid_day\frequency_dictionary\x64\Debug\frequency_dictionary.exe

@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\\u0414\u0430\u043D\u0438\u043B\\Desktop\\petProjects\\traning\\thrid_day\\frequency_dictionary\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{91F71023-570B-4769-863B-619BF55B4489}|frequency_dictionary\\frequency_dictionary.vcxproj|C:\\Users\\\u0414\u0430\u043D\u0438\u043B\\Desktop\\petProjects\\traning\\thrid_day\\frequency_dictionary\\frequency_dictionary\\frequency_dictionary.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{91F71023-570B-4769-863B-619BF55B4489}|frequency_dictionary\\frequency_dictionary.vcxproj|solutionrelative:frequency_dictionary\\frequency_dictionary.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "frequency_dictionary.cpp",
+              "DocumentMoniker": "C:\\Users\\\u0414\u0430\u043D\u0438\u043B\\Desktop\\petProjects\\traning\\thrid_day\\frequency_dictionary\\frequency_dictionary\\frequency_dictionary.cpp",
+              "RelativeDocumentMoniker": "frequency_dictionary\\frequency_dictionary.cpp",
+              "ToolTip": "C:\\Users\\\u0414\u0430\u043D\u0438\u043B\\Desktop\\petProjects\\traning\\thrid_day\\frequency_dictionary\\frequency_dictionary\\frequency_dictionary.cpp",
+              "RelativeToolTip": "frequency_dictionary\\frequency_dictionary.cpp",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAACYAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-09T22:04:05.098Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
