@@ -4,6 +4,7 @@
 #include <cmath>
 #include <string>
 #include <locale>
+#include <iomanip>
 
 double maxSum = 1000000.00;
 int maxKolPeople = 1000;
@@ -11,12 +12,34 @@ int maxKolPeople = 1000;
 class Money {
     int64_t currentMoney;
 public:
-    Money(double x) : currentMoney(std::round(x * 100)) {};
+    explicit Money(double x) {
+        if (x >= 0.0 && x <= maxSum) {
+            currentMoney = (std::round(x * 100));
+        }
+        else {
+            throw std::exception("Создание Money невозможно из-за недопустиммых данных");
+        }
+    };
+    explicit Money(int64_t x) {
+        if (x >= 0 && x <= maxSum * 100) {
+            currentMoney = x;
+        }
+        else {
+            throw std::exception("Создание Money невозможно из-за недопустиммых данных");
+        }
+    }
     Money() : currentMoney(0) {};
     void percentTip(int percent) {
-        currentMoney += std::ceil(currentMoney * percent / 100);
+        int64_t temporaryVariable = currentMoney + std::ceil(currentMoney * percent / 100);
+        
+        if (temporaryVariable > maxSum * 100) {
+            throw std::exception("Из-за чаевых произошло превышение максимальной суммы");
+        }
+        else {
+            currentMoney = temporaryVariable;
+        }
     }
-    int64_t getMoney() {
+    int64_t getMoney() const {
         return currentMoney;
     }
     ~Money() {
@@ -38,6 +61,9 @@ public:
     Money(const Money& other): currentMoney(other.currentMoney){}
     Money(Money&& other) noexcept : currentMoney(other.currentMoney){
         other.currentMoney = 0;
+    }
+    friend std::ostream& operator<<(std::ostream& oc, const Money& m) {
+        return oc << m.currentMoney;
     }
 }; 
 
@@ -85,6 +111,10 @@ void parsing(int& kolParts, Money& sum) {
     if (inputEl[1].find('.') != std::string::npos) {
         throw std::exception("Вещественное число в количестве частей");
     }
+    size_t number = inputEl[0].find('.');
+    if ((number == std::string::npos) || (static_cast<int>(inputEl[0].size() - number - 1 != 2))) {
+        throw std::exception("Неправильный формат суммы");
+    }
     kolParts = std::stoi(inputEl[1]);
     double check = std::stod(inputEl[0]);
     if (kolParts > maxKolPeople || kolParts < 1) {
@@ -99,32 +129,36 @@ void parsing(int& kolParts, Money& sum) {
     }
 }
 
-std::vector<double> calculationPart(const int& kol, Money& sum) {
+std::vector<Money> calculationPart(const int& kol, const Money& sum) {
     int64_t currentMoney = sum.getMoney();
     int kolRest = kol;
     
     int64_t paymentOnePeople = std::floor(currentMoney / kolRest);
-    std::vector<double> parts(kolRest, (paymentOnePeople / 100.0));
+    std::vector<Money> parts;
     for (int i = 0; i < currentMoney - kolRest * paymentOnePeople; ++i) {
-        parts[i] += 0.01;
+        parts.push_back(Money(paymentOnePeople + 1));
+    }
+    int kolCurrentMoment = parts.size();
+    for (int i = 0; i < kolRest - kolCurrentMoment; ++i) {
+        parts.push_back(Money(paymentOnePeople));
     }
     return parts;
 }
 int main()
 {
-    setlocale(LC_ALL, "Russian");
     Money sum;
     int kol;
-    std::vector<double> parts;
+    std::vector<Money> parts;
     try {
         parsing(kol, sum);
         parts = calculationPart(kol, sum);
         for (int i = 0; i < parts.size(); ++i) {
-            std::cout << parts[i] << " ";
+            std::cout << std::fixed << std::setprecision(2) << parts[i].getMoney() / 100.0  << " ";
         }
         return 0;
     }
     catch (std::exception& x) {
+        setlocale(LC_ALL, "Russian");
         std::cerr << x.what() << std::endl;
         return 1;
     }

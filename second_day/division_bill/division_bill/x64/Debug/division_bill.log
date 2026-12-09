@@ -1,5 +1,6 @@
 ﻿  division_bill.cpp
-C:\Users\Данил\Desktop\petProjects\traning\second_day\division_bill\division_bill\division_bill.cpp(14,35): warning C4244: инициализация: преобразование "double" в "int64_t", возможна потеря данных
-C:\Users\Данил\Desktop\petProjects\traning\second_day\division_bill\division_bill\division_bill.cpp(17,34): warning C4244: +=: преобразование "double" в "int64_t", возможна потеря данных
-C:\Users\Данил\Desktop\petProjects\traning\second_day\division_bill\division_bill\division_bill.cpp(106,30): warning C4244: инициализация: преобразование "double" в "int64_t", возможна потеря данных
+C:\Users\Данил\Desktop\petProjects\traning\second_day\division_bill\division_bill\division_bill.cpp(17,39): warning C4244: =: преобразование "double" в "int64_t", возможна потеря данных
+C:\Users\Данил\Desktop\petProjects\traning\second_day\division_bill\division_bill\division_bill.cpp(33,34): warning C4244: +=: преобразование "double" в "int64_t", возможна потеря данных
+C:\Users\Данил\Desktop\petProjects\traning\second_day\division_bill\division_bill\division_bill.cpp(132,30): warning C4244: инициализация: преобразование "double" в "int64_t", возможна потеря данных
+C:\Users\Данил\Desktop\petProjects\traning\second_day\division_bill\division_bill\division_bill.cpp(137,26): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
   division_bill.vcxproj -> C:\Users\Данил\Desktop\petProjects\traning\second_day\division_bill\x64\Debug\division_bill.exe
