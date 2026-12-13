@@ -20,8 +20,8 @@ public:
         if (currentKolProblem == maxId) {
             throw std::exception("Лимит id для задач исчерпан");
         }
-        if (s.capacity() < maxBayt) {
-            tasks.push_back(Task{ ++currentKolProblem, s});
+        if (s.size() < maxBayt) {
+            tasks.push_back(Task{++currentKolProblem, s});
             std::cout << "Добавлена задача " << tasks.back().id << "\n";
         }
         else {
